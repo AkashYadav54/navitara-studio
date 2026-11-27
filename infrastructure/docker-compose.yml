@@ -1,0 +1,35 @@
+name: navitara
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: navitara
+      POSTGRES_PASSWORD: navitara
+      POSTGRES_DB: navitara
+    ports: ["5433:5432"]   # 5433 so it does not clash with a local PostgreSQL on 5432
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U navitara"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]   # persistence => BullMQ jobs survive restarts
+    ports: ["6380:6379"]
+    volumes: [redisdata:/data]
+
+  media-worker:
+    build:
+      context: ../services/media-worker
+    environment:
+      STORAGE_DIR: /storage
+      WORKER_TOKEN: ${WORKER_TOKEN:-dev-worker-token}
+      MAX_CONCURRENT_RENDERS: ${MAX_CONCURRENT_RENDERS:-1}
+    ports: ["8100:8100"]
+    volumes: ["../storage:/storage"]
+
+volumes:
+  pgdata:
+  redisdata:

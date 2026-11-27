@@ -1,0 +1,6 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.8
+imageio-ffmpeg>=0.5.1
+pytest>=8.0
+# optional: pip install faster-whisper piper-tts

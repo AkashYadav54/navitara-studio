@@ -1,0 +1,28 @@
+{
+  "name": "navitara-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NAVITARA Studio - AI video creation and content automation platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "node scripts/setup-env.mjs",
+    "infra:up": "docker compose -f infrastructure/docker-compose.yml up -d postgres redis",
+    "infra:down": "docker compose -f infrastructure/docker-compose.yml down",
+    "worker:up": "docker compose -f infrastructure/docker-compose.yml up -d --build media-worker",
+    "build:shared": "npm -w @navitara/shared run build",
+    "build": "npm run build:shared && npm -w @navitara/api run build && npm -w @navitara/web run build",
+    "dev:api": "npm run build:shared && npm -w @navitara/api run start:dev",
+    "dev:web": "npm -w @navitara/web run dev",
+    "migrate": "npm -w @navitara/api run migration:run",
+    "seed": "npm -w @navitara/api run seed",
+    "test": "npm run build:shared && npm -w @navitara/api run test",
+    "test:e2e": "npm run build:shared && npm -w @navitara/api run test:e2e",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}
