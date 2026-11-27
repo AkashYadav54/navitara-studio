@@ -14,5 +14,4 @@ playwright-report/
 .playwright-cli/
 .aws/
 .env.*
-!.env.example
 *.log
