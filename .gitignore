@@ -16,3 +16,4 @@ playwright-report/
 .env.*
 *.log
 /REQUIREMENTS-AUDIT.md
+AGENTS.md
